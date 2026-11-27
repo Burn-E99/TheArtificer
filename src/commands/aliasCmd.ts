@@ -122,7 +122,7 @@ export const aliasSC: CreateGlobalApplicationCommand = {
   ],
 };
 
-export const alias = (msgOrInt: DiscordenoMessage | SlashCommandInteractionWithGuildId, argSpaces: string[]) => {
+export const alias = (msgOrInt: DiscordenoMessage | SlashCommandInteractionWithGuildId, argSpaces: string[], overrideAuthor?: bigint) => {
   // Light telemetry to see how many times a command is being run
   dbClient.execute(queries.callIncCnt('alias')).catch((e) => utils.commonLoggers.dbError('aliasCmd.ts:125', 'call sproc INC_CNT on', e));
 
@@ -193,7 +193,7 @@ export const alias = (msgOrInt: DiscordenoMessage | SlashCommandInteractionWithG
     case 'run':
     case 'execute':
     default:
-      aliasCommands.run(msgOrInt, guildMode, aliasArg, argSpaces);
+      aliasCommands.run(msgOrInt, guildMode, aliasArg, argSpaces, overrideAuthor);
       break;
   }
 };

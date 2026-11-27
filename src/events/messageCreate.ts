@@ -159,7 +159,7 @@ export const messageCreateHandler = (message: DiscordenoMessage, overrideAuthor?
     case 'ra':
       // [[rollalias, [[ralias, [[rolla, or [[ra args
       // Manage and roll using aliases
-      commands.alias(message, argSpaces);
+      commands.alias(message, argSpaces, overrideAuthor);
       break;
     case 'repeat':
       // [[repeat arg

@@ -26,7 +26,7 @@ interface QueryShape {
   rollStr: string;
 }
 
-export const run = async (msgOrInt: DiscordenoMessage | SlashCommandInteractionWithGuildId, guildMode: boolean, command: string, argSpaces: string[]) => {
+export const run = async (msgOrInt: DiscordenoMessage | SlashCommandInteractionWithGuildId, guildMode: boolean, command: string, argSpaces: string[], overrideAuthor?: bigint) => {
   let errorOut = false;
   const aliasName = (command === 'run' || command === 'execute' ? argSpaces.shift() || '' : command)?.trim().toLowerCase();
   const yVars = new Map<string, number>();
@@ -133,6 +133,7 @@ export const run = async (msgOrInt: DiscordenoMessage | SlashCommandInteractionW
       myResponse: m,
       originalMessage: hasOwnProperty(msgOrInt, 'token') ? m : msgOrInt,
       authorId: utils.getAuthorIdFromMessageOrInteraction(msgOrInt),
+      overrideAuthorId: overrideAuthor ?? 0n,
     },
     rollCmd: remainingArgs.join(''),
     modifiers,

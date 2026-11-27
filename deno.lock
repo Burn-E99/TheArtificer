@@ -1,5 +1,5 @@
 {
-  "version": "4",
+  "version": "5",
   "specifiers": {
     "jsr:@std/cli@^1.0.17": "1.0.17",
     "jsr:@std/encoding@^1.0.10": "1.0.10",
@@ -63,7 +63,8 @@
       "integrity": "sha512-/6NVYu4U819R2pUIk79n67SYgJHWCce0a5xTP979WbNp0FL9MN1I1QK662IDU1b6JzKTvmhgI7T7JYIxBi3kMQ==",
       "dependencies": [
         "commander"
-      ]
+      ],
+      "bin": true
     }
   },
   "redirects": {
