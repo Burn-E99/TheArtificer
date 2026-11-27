@@ -1,11 +1,12 @@
 export const config = {
   name: 'The Artificer', // Name of the bot
   maxFileSize: 8_388_290, // Max file size bot can send
-  version: '4.1.2', // Version of the bot
+  version: '4.2.0', // Version of the bot
   token: 'the_bot_token', // Discord API Token for this bot
   localtoken: 'local_testing_token', // Discord API Token for a secondary OPTIONAL testing bot, THIS MUST BE DIFFERENT FROM "token"
   prefix: '[[', // Prefix for all commands
   postfix: ']]', // Postfix for rolling command
+  encryptionKey: '', // Encryption key for db, generated at first startup
   limits: {
     // Limits for the bot functions
     alias: {

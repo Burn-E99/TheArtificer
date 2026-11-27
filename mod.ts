@@ -3,6 +3,9 @@
  *
  * December 21, 2020
  */
+// Ensure encryption key is configured before we move forward.
+import 'db/encryption.ts';
+
 import { Intents, startBot } from '@discordeno';
 import { initLog } from '@Log4Deno';
 

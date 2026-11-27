@@ -19,6 +19,7 @@ import { failColor } from 'embeds/colors.ts';
 import { SlashCommandInteractionWithGuildId } from 'src/mod.d.ts';
 
 import utils from 'utils/utils.ts';
+import { decryptString } from 'db/encryption.ts';
 
 interface QueryShape {
   aliasName: string;
@@ -89,6 +90,7 @@ export const run = async (msgOrInt: DiscordenoMessage | SlashCommandInteractionW
     });
     return;
   }
+  const unEncRollStr = await decryptString(details.rollStr);
 
   if (yVars.size < details.yVarCnt) {
     utils.sendOrInteract(msgOrInt, 'run.ts:92', {
@@ -97,7 +99,7 @@ export const run = async (msgOrInt: DiscordenoMessage | SlashCommandInteractionW
           color: failColor,
           title: 'Not enough yVars provided',
           description: `The alias \`${aliasName}\` requires \`${details.yVarCnt}\` yVars, but only \`${yVars.size}\` were provided.  The roll string for this alias is:
-\`${details.rollStr}\``.slice(0, 3_000),
+\`${unEncRollStr}\``.slice(0, 3_000),
         },
       ],
     });
@@ -110,7 +112,7 @@ export const run = async (msgOrInt: DiscordenoMessage | SlashCommandInteractionW
     return;
   }
 
-  const rollStrArgSpaces = details.rollStr.split(argSpacesSplitRegex).filter((x) => x);
+  const rollStrArgSpaces = unEncRollStr.split(argSpacesSplitRegex).filter((x) => x);
   const [modifiers, remainingArgs] = getModifiers(rollStrArgSpaces);
 
   if (!modifiers.valid) {
@@ -137,6 +139,6 @@ export const run = async (msgOrInt: DiscordenoMessage | SlashCommandInteractionW
     },
     rollCmd: remainingArgs.join(''),
     modifiers,
-    originalCommand: details.rollStr,
+    originalCommand: unEncRollStr,
   });
 };

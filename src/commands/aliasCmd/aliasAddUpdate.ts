@@ -22,6 +22,7 @@ import { failColor, infoColor1, successColor } from 'embeds/colors.ts';
 import { SlashCommandInteractionWithGuildId } from 'src/mod.d.ts';
 
 import utils from 'utils/utils.ts';
+import { encryptString } from 'db/encryption.ts';
 
 interface QueryShape {
   aliasName: string;
@@ -310,7 +311,7 @@ If you are trying to update an existing alias, but forgot the name, please run t
   if (replaceAlias) {
     await dbClient
       .execute('UPDATE aliases SET rollStr = ?, yVarCnt = ? WHERE guildid = ? AND userid = ? AND aliasName = ?', [
-        rawRollStr,
+        await encryptString(rawRollStr),
         modifiers.yVars.size,
         guildMode ? BigInt(msgOrInt.guildId) : 0n,
         guildMode ? 0n : utils.getAuthorIdFromMessageOrInteraction(msgOrInt),
@@ -354,7 +355,7 @@ If you are trying to update an existing alias, but forgot the name, please run t
           guildMode ? BigInt(msgOrInt.guildId) : 0n,
           guildMode ? 0n : utils.getAuthorIdFromMessageOrInteraction(msgOrInt),
           aliasName.toLowerCase(),
-          rawRollStr,
+          await encryptString(rawRollStr),
           modifiers.yVars.size,
           0,
         ])

@@ -43,7 +43,7 @@ await dbClient.execute(`
     guildid bigint unsigned NOT NULL,
     userid bigint unsigned NOT NULL,
     aliasName varchar(200) NOT NULL,
-    rollStr varchar(4000) NOT NULL,
+    rollStr varchar(8000) NOT NULL,
     yVarCnt tinyint unsigned NOT NULL,
     premium tinyint(1) NOT NULL,
     createdAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,

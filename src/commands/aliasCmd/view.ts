@@ -10,6 +10,7 @@ import { failColor, successColor } from 'embeds/colors.ts';
 import { SlashCommandInteractionWithGuildId } from 'src/mod.d.ts';
 
 import utils from 'utils/utils.ts';
+import { decryptString } from 'db/encryption.ts';
 
 interface QueryShape {
   aliasName: string;
@@ -60,13 +61,14 @@ If you need to see all aliases for ${guildMode ? 'this guild' : 'your account'},
   const details = query[0];
 
   if (details) {
+    const unEncRollStr = await decryptString(details.rollStr);
     utils.sendOrInteract(msgOrInt, 'view.ts:63', {
       embeds: [
         {
           color: successColor,
           title: `Found the alias \`${aliasName}\` for ${guildMode ? 'this guild' : 'your account'}:`,
           description: `Y Var Count: \`${details.yVarCnt}\` Alias Name: \`${details.aliasName}\`
-${details.rollStr}`,
+${unEncRollStr}`,
         },
       ],
     });
