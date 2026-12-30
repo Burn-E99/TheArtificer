@@ -20,6 +20,7 @@ import { stats, statsSC } from 'commands/stats.ts';
 import { toggleInline, toggleInlineSC } from 'commands/toggleInline.ts';
 import { toggleRepeat, toggleRepeatSC } from 'commands/toggleUnrestrictedRepeat.ts';
 import { version, versionSC } from 'commands/version.ts';
+import { chatty } from './chatty.ts';
 
 export const announceSlashCommands = () => {
   upsertSlashCommands([aliasSC, heatmapSC, helpSC, infoSC, privacySC, reportSC, ripSC, rollSC, statsSC, toggleInlineSC, toggleRepeatSC, versionSC]);
@@ -29,6 +30,7 @@ export const commands = {
   alias,
   api,
   audit,
+  chatty,
   emoji,
   handleMentions,
   heatmap,

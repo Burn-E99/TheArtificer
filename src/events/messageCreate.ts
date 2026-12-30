@@ -5,7 +5,7 @@ import config from '~config';
 
 import { commands } from 'commands/_index.ts';
 
-import { ignoreList, inlineList } from 'db/common.ts';
+import { chattyDb, ChattyObj, ignoreList, inlineList } from 'db/common.ts';
 import { argSpacesSplitRegex } from 'artigen/utils/escape.ts';
 
 export const messageCreateHandler = (message: DiscordenoMessage, overrideAuthor?: bigint) => {
@@ -14,6 +14,18 @@ export const messageCreateHandler = (message: DiscordenoMessage, overrideAuthor?
 
   // Ignore users who requested to be ignored
   if (ignoreList.includes(message.authorId) && (!message.content.startsWith(`${config.prefix}opt-in`) || message.guildId !== 0n)) return;
+
+  // Handle chatty counting if allowed
+  if (chattyDb.has(message.guildId)) {
+    const chattyGuild: Map<bigint, ChattyObj> = chattyDb.has(message.guildId) ? chattyDb.get(message.guildId) as Map<bigint, ChattyObj> : new Map<bigint, ChattyObj>();
+    const chattyUser: ChattyObj = chattyGuild.has(message.authorId) ? chattyGuild.get(message.authorId) as ChattyObj : { messages: 0, words: 0, characters: 0 };
+    chattyGuild.set(message.authorId, {
+      messages: chattyUser.messages + 1,
+      words: chattyUser.words + message.content.trim().split(argSpacesSplitRegex).filter((x) => x).length,
+      characters: chattyUser.characters + message.content.trim().length,
+    });
+    chattyDb.set(message.guildId, chattyGuild);
+  }
 
   // Ignore all messages that are not commands
   if (message.content.indexOf(config.prefix) !== 0) {
@@ -165,6 +177,11 @@ export const messageCreateHandler = (message: DiscordenoMessage, overrideAuthor?
       // [[repeat arg
       // Enable or Disable unrestricted repeat rolling
       commands.toggleRepeat(message, args);
+      break;
+    case 'chatty':
+      // [[chatty arg
+      // Chatty tracking
+      commands.chatty(message, args);
       break;
     case 'roll':
     case 'r':

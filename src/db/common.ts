@@ -6,6 +6,11 @@ interface UserIdObj {
 interface GuildIdObj {
   guildid: bigint;
 }
+export interface ChattyObj {
+  messages: number;
+  words: number;
+  characters: number;
+}
 
 // List of userIds who have requested that the bot ignore them
 export const ignoreList: Array<bigint> = [];
@@ -27,6 +32,9 @@ const dbRepeatList = await dbClient.query('SELECT * FROM allow_unrestricted_repe
 dbRepeatList.forEach((guildIdObj: GuildIdObj) => {
   repeatList.push(guildIdObj.guildid);
 });
+
+// List of guilds who have turned on chatty tracking
+export const chattyDb: Map<bigint, Map<bigint, ChattyObj>> = new Map();
 
 export const weekDays = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 

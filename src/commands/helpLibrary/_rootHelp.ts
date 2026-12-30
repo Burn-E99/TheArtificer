@@ -56,6 +56,17 @@ Report an issue or feature request to ${config.name}'s developer.
     },
   ],
   [
+    'chatty',
+    {
+      name: 'Chatty Tracking',
+      description: `**Usage:** \`${config.prefix}chatty\`
+
+Chatty Tracking is an optional module (disabled by default) to track how chatty members are during a DND session.  Only analyzes messages sent in the current guild.
+
+Enable tracking with \`${config.prefix}chatty enable\` and disable with \`${config.prefix}chatty disable\``,
+    },
+  ],
+  [
     'stats',
     {
       name: 'Statistics',
